@@ -54,6 +54,11 @@ class ExternalShuffleService(sparkConf: SparkConf, securityManager: SecurityMana
   private val transportContext: TransportContext =
     new TransportContext(transportConf, blockHandler, true)
 
+  // 2.2 has no Source.registerMetricSet and no TransportServer.getAllMetrics; register the
+  // counter before the source snapshots the block handler's metric set.
+  blockHandler.getAllMetrics.getMetrics.put("numRegisteredConnections",
+    transportContext.getRegisteredConnections)
+
   private var server: TransportServer = _
 
   private val shuffleServiceSource = new ExternalShuffleServiceSource(blockHandler)
