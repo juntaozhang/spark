@@ -38,8 +38,7 @@ class YarnShuffleServiceMetricsSuite extends SparkFunSuite with Matchers {
   test("metrics named as expected") {
     val allMetrics = Set(
       "openBlockRequestLatencyMillis", "registerExecutorRequestLatencyMillis",
-      "blockTransferRateBytes", "registeredExecutorsSize", "numActiveConnections",
-      "numRegisteredConnections")
+      "blockTransferRateBytes", "registeredExecutorsSize", "numActiveConnections")
 
     metrics.getMetrics.keySet().asScala should be (allMetrics)
   }
